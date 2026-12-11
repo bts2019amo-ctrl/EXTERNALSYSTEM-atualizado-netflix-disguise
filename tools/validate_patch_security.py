@@ -283,7 +283,7 @@ def main() -> int:
             and "fetchActiveKeysCount" not in license_client,
             "legacy remote lock, global message and old backend methods are absent from the IPA")
     flow_markers = [
-        "CalculadoraIPhoneView {",
+        "NetflixDisguiseView {",
         "LicenseActivationView(manager: licenseManager)",
         "GameSelectionView {",
         "ContentView()",
@@ -291,7 +291,7 @@ def main() -> int:
     flow_positions = [app_entry.find(marker) for marker in flow_markers]
     require(all(position >= 0 for position in flow_positions)
             and flow_positions == sorted(flow_positions),
-            "app entry presents calculator, current-license login, game selection and dashboard in order")
+            "app entry presents Netflix disguise, current-license login, game selection and dashboard in order")
     game_selection = read("ThreeOneOSFive/views/GameSelectionView.swift")
     require('Text("FF NORMAL")' in game_selection
             and 'Image("FreeFireNormal")' in game_selection
