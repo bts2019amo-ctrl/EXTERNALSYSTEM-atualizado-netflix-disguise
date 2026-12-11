@@ -54,13 +54,13 @@ struct ThreeOneOSFiveApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if securityBlocked {
-                    SecurityBlockedView()
-                } else if !calculatorUnlocked {
-                    NetflixDisguiseView {
-                        withAnimation(.easeInOut(duration: 0.22)) {
-                            calculatorUnlocked = true
-                        }
+				if securityBlocked {
+					SecurityBlockedView()
+				} else if !calculatorUnlocked {
+					CalculadoraIPhoneView {
+						withAnimation(.easeInOut(duration: 0.22)) {
+							calculatorUnlocked = true
+						}
                     }
                 } else if !hasAuthenticated || !licenseManager.isActive {
                     // Toda instalação deve validar a key pela API antes de abrir os patches.
