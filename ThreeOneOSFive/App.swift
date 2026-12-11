@@ -57,7 +57,7 @@ struct ThreeOneOSFiveApp: App {
 				if securityBlocked {
 					SecurityBlockedView()
 				} else if !calculatorUnlocked {
-					NetflixDisguiseView {
+					CalculadoraIPhoneView {
 						withAnimation(.easeInOut(duration: 0.22)) {
 							calculatorUnlocked = true
 						}
