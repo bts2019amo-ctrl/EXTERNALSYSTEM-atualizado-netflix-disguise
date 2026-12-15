@@ -1,0 +1,25 @@
+# /etc/systemd/system/bypass-hora.service
+# Proxy MITM na 8881 que reescreve a hora da partida (aba Bypass Hora do app).
+[Unit]
+Description=BYPASS HORA — MITM 8881 (espiao + patcher de hora)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/bypass-hora
+Environment=BH_DIR=/opt/bypass-hora
+Environment=BH_PORT=8881
+Environment=BH_REQ_HOST=client.us.freefiremobile.com
+Environment=BH_MITM_ALL=0
+Environment=BH_ASSETFIX=1
+Environment=BH_FALLBACK_DIR=/opt/bypass-hora/FALLBACK
+Environment=BH_IGNORE_HOSTS=ppmainecoonghj.com,app-measurement.com,app-analytics-services.com
+Environment=BH_MITM_DOMAINS=freefiremobile.com,garenanow.com,garena.com,ggpolarbear.com,ggwhitehawk.com,ppmainecoonghj.com,freefire,garena,assetindexer,ffoboost,glb
+ExecStart=/opt/bypass-hora/venv/bin/mitmdump --listen-host 0.0.0.0 --listen-port 8881 --set block_global=false --ssl-insecure --set flow_detail=0 --set ignore_hosts=ppmainecoonghj\.com --set tcp_timeout=90 -s /opt/bypass-hora/addon_espiao.py -s /opt/bypass-hora/addon_assetfix.py -s /opt/bypass-hora/addon_hora.py -s /opt/bypass-hora/addon_pedidos.py -s /opt/bypass-hora/addon_painel.py
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
