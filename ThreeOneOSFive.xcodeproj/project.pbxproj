@@ -120,43 +120,7 @@
 		F12200000000000000000113 /* WorseQueryAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12200000000000000000103; };
 		615ED4262E904F1A87F09FD3 /* CalculadoraIPhoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F77311F8634E318B83686D; };
 		C0D7B62723894D9C8547A60F /* GameSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F418C89FE544819CD1A07B; };
-		BH0000000000000000000001 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BH0000000000000000000002; };
-		BH0000000000000000000003 /* PacketTunnel.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = BH0000000000000000000004; };
-		BH0000000000000000000021 /* ProxyTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BH0000000000000000000020; };
-		BH0000000000000000000023 /* ProxyVPNService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BH0000000000000000000022; };
 /* End PBXBuildFile section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		BH0000000000000000000012 /* Embed App Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				BH0000000000000000000003 /* PacketTunnel.appex in Embed App Extensions */,
-			);
-			name = "Embed App Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
-/* Begin PBXContainerItemProxy section */
-		BH0000000000000000000014 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 3105A900 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = BH0000000000000000000009;
-			remoteInfo = PacketTunnel;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXTargetDependency section */
-		BH0000000000000000000013 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = BH0000000000000000000009 /* PacketTunnel */;
-			targetProxy = BH0000000000000000000014 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin PBXFileReference section */
 		3105A010 /* Filza Bypass External.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Filza Bypass External.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -296,12 +260,6 @@
 		F12200000000000000000103 /* WorseQueryAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorseQueryAccess.swift; sourceTree = "<group>"; };
 			A1F77311F8634E318B83686D /* CalculadoraIPhoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculadoraIPhoneView.swift; sourceTree = "<group>"; };
 		D8F418C89FE544819CD1A07B /* GameSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSelectionView.swift; sourceTree = "<group>"; };
-		BH0000000000000000000002 /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
-		BH0000000000000000000004 /* PacketTunnel.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PacketTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		BH0000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		BH0000000000000000000006 /* PacketTunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PacketTunnel.entitlements; sourceTree = "<group>"; };
-		BH0000000000000000000020 /* ProxyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyTabView.swift; sourceTree = "<group>"; };
-		BH0000000000000000000022 /* ProxyVPNService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyVPNService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 	/* Begin PBXFrameworksBuildPhase section */
@@ -313,13 +271,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		BH0000000000000000000007 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -327,7 +278,6 @@
 			isa = PBXGroup;
 			children = (
 				3105A401 /* ThreeOneOSFive */,
-				BH0000000000000000000008 /* PacketTunnel */,
 				9F3FACC5A68B4A1B9C2AE8BD /* AirliftFFI.xcframework */,
 				3105A402 /* Products */,
 			);
@@ -363,7 +313,6 @@
 			isa = PBXGroup;
 			children = (
 				3105A010 /* Filza Bypass External.app */,
-				BH0000000000000000000004 /* PacketTunnel.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -401,7 +350,6 @@
 				3105E101 /* CleanerView.swift */,
 				3105F106 /* WallpaperLabView.swift */,
 				3105F108 /* OnboardingView.swift */,
-				BH0000000000000000000020 /* ProxyTabView.swift */,
 			);
 			path = views;
 			sourceTree = "<group>";
@@ -462,7 +410,6 @@
 				F1B300000000000000000001 /* AirLiftConnectionCheckGate.swift */,
 				AUTO00000000000000000001 /* ExploitRunGuard.swift */,
 				AUTO00000000000000000005 /* WiFiConnectionMonitor.swift */,
-				BH0000000000000000000022 /* ProxyVPNService.swift */,
 			);
 			path = helpers;
 			sourceTree = "<group>";
@@ -488,16 +435,6 @@
 			path = kexploit;
 			sourceTree = "<group>";
 		};
-		BH0000000000000000000008 /* PacketTunnel */ = {
-			isa = PBXGroup;
-			children = (
-				BH0000000000000000000002 /* PacketTunnelProvider.swift */,
-				BH0000000000000000000005 /* Info.plist */,
-				BH0000000000000000000006 /* PacketTunnel.entitlements */,
-			);
-			path = PacketTunnel;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -508,34 +445,15 @@
 				3105A700 /* Sources */,
 				3105A300 /* Frameworks */,
 				3105A800 /* Resources */,
-				BH0000000000000000000012 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				BH0000000000000000000013 /* PBXTargetDependency */,
 			);
 			name = "Filza Bypass External";
 			productName = "Filza Bypass External";
 			productReference = 3105A010;
 			productType = "com.apple.product-type.application";
-		};
-		BH0000000000000000000009 /* PacketTunnel */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = BH0000000000000000000017;
-			buildPhases = (
-				BH0000000000000000000011,
-				BH0000000000000000000007,
-				BH0000000000000000000010,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = PacketTunnel;
-			productName = PacketTunnel;
-			productReference = BH0000000000000000000004;
-			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -563,7 +481,6 @@
 			projectRoot = "";
 			targets = (
 				3105A500,
-				BH0000000000000000000009,
 			);
 		};
 /* End PBXProject section */
@@ -575,6 +492,41 @@
 			files = (
 				3105A211,
 				3105A228,
+				3105Q201,
+				3105Q202,
+				3105Q203,
+				3105Q204,
+				3105Q205,
+				3105Q206,
+				3105Q207,
+				3105Q208,
+				3105Q209,
+				3105Q210,
+				3105Q211,
+				3105Q212,
+				3105Q213,
+				3105Q214,
+				3105Q215,
+				3105Q216,
+				3105Q217,
+				3105Q218,
+				3105Q219,
+				3105Q220,
+				3105P201,
+				3105P202,
+				3105P203,
+				3105P204,
+				3105P205,
+				3105P206,
+				3105P207,
+				3105P208,
+				3105P209,
+				3105P210,
+				3105P211,
+				3105P212,
+				3105P213,
+				3105P215,
+				3105P216,
 				3105V200,
 				A9B2C3D4E5F60718293A4B5C,
 				6FB65AE0BECF428F99323894,
@@ -598,13 +550,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		BH0000000000000000000010 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -612,8 +557,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BH0000000000000000000021 /* ProxyTabView.swift in Sources */,
-				BH0000000000000000000023 /* ProxyVPNService.swift in Sources */,
                 F12200000000000000000113 /* WorseQueryAccess.swift in Sources */,
                 F12200000000000000000111 /* worse_query.m in Sources */,
 				FGO_STORE_BUILD,
@@ -640,6 +583,7 @@
 					3105K200,
 					3105K201,
 					3105L200,
+					3105M200,
 					3105B214,
 				3105B215,
 				3105B216,
@@ -747,14 +691,6 @@
 				F1B3000000000000000000101 /* AirLiftConnectionCheckGate.swift in Sources */,
 				F1B3000000000000000000102 /* BackgroundKeepAliveManager.swift in Sources */,
 );
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		BH0000000000000000000011 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				BH0000000000000000000001 /* PacketTunnelProvider.swift in Sources */,
-			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -975,52 +911,6 @@
 			};
 			name = Release;
 		};
-		BH0000000000000000000015 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PacketTunnel/PacketTunnel.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PacketTunnel/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple.mobile.MobileHouseArrest.PacketTunnel";
-				PRODUCT_NAME = PacketTunnel;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		BH0000000000000000000016 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PacketTunnel/PacketTunnel.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PacketTunnel/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple.mobile.MobileHouseArrest.PacketTunnel";
-				PRODUCT_NAME = PacketTunnel;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1038,15 +928,6 @@
 			buildConfigurations = (
 				3105AA01 /* Debug */,
 				3105AA02 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		BH0000000000000000000017 /* Build configuration list for PBXNativeTarget "PacketTunnel" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				BH0000000000000000000015 /* Debug */,
-				BH0000000000000000000016 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

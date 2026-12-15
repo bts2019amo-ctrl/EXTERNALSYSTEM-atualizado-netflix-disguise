@@ -109,14 +109,6 @@
         <string>_remotepairing-pairable-host._tcp</string>
         <string>_3105airlift._tcp</string>
     </array>
-    <key>NSAppTransportSecurity</key>
-    <dict>
-        <!-- A aba Bypass Hora fala com o VPS por http:// na porta 8881. -->
-        <key>NSAllowsArbitraryLoads</key>
-        <true/>
-        <key>NSAllowsLocalNetworking</key>
-        <true/>
-    </dict>
     <key>NSLocalNetworkUsageDescription</key>
     <string>Descobrir o dispositivo e estabelecer o emparelhamento na rede local.</string>
     <key>BGTaskSchedulerPermittedIdentifiers</key>

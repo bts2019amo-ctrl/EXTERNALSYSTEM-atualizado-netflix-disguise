@@ -29,22 +29,17 @@ struct ContentView: View {
     enum GameTab: String, CaseIterable {
         case cache = "CACHE"
         case avatar = "AVATAR"
-        /// Aba nova: não lista patch nenhum, abre a tela da VPN que reescreve
-        /// a hora da partida no servidor. Fica ao lado de Cachê/Avatar.
-        case bypassHora = "BYPASS HORA"
         case skin = "SKIN"
         case external = "EXTERNAL"
         case hologram = "HOLOGRAM"
 
-        /// A aba BYPASS HORA não pertence ao catálogo de patches.
-        var category: PatchCatalog.Category? {
+        var category: PatchCatalog.Category {
             switch self {
             case .cache: return .cache
             case .avatar: return .avatar
             case .skin: return .skin
             case .external: return .external
             case .hologram: return .hologram
-            case .bypassHora: return nil
             }
         }
 
@@ -52,7 +47,6 @@ struct ContentView: View {
             switch self {
             case .cache: return "internaldrive.fill"
             case .avatar: return "person.crop.circle.fill"
-            case .bypassHora: return "clock.arrow.circlepath"
             case .skin: return "tshirt.fill"
             case .external: return "square.and.arrow.up"
             case .hologram: return "wand.and.stars"
@@ -63,7 +57,6 @@ struct ContentView: View {
             switch self {
             case .cache: return "Cachê"
             case .avatar: return "Avatar"
-            case .bypassHora: return "Bypass Hora"
             case .skin: return "Skin"
             case .external: return "External"
             case .hologram: return "Holograma"
@@ -74,7 +67,6 @@ struct ContentView: View {
             switch self {
             case .cache: return [AppTheme.secondaryAccent, AppTheme.accent]
             case .avatar: return [AppTheme.rgbRed, AppTheme.accent]
-            case .bypassHora: return [AppTheme.secondaryAccent, AppTheme.rgbRed]
             case .skin: return [AppTheme.secondaryAccent, AppTheme.cyberBlue]
             case .external: return [AppTheme.rgbRed, AppTheme.accent]
             case .hologram: return [AppTheme.secondaryAccent, AppTheme.cyberBlue]
@@ -90,8 +82,7 @@ struct ContentView: View {
 
     private var remotePlaceholderItems: [FilzaLicense.CatalogItem] {
         onlineCatalog.items.filter { remote in
-            guard let categoria = selectedGameTab.category,
-                  PatchCatalog.Category(remoteFeature: remote.cat) == categoria else { return false }
+            guard PatchCatalog.Category(remoteFeature: remote.cat) == selectedGameTab.category else { return false }
             return !patchStore.items.contains { $0.packageURL.lastPathComponent == remote.localFilename }
         }
     }
@@ -102,13 +93,11 @@ struct ContentView: View {
         if let remote = onlineCatalog.items.first(where: {
             $0.localFilename == filename
         }) {
-            guard let categoria = selectedGameTab.category else { return false }
-            return PatchCatalog.Category(remoteFeature: remote.cat) == categoria
+            return PatchCatalog.Category(remoteFeature: remote.cat) == selectedGameTab.category
         }
 
         if let directEntry = PatchCatalog.entry(forBundledFile: filename) {
-            guard let categoria = selectedGameTab.category else { return false }
-            return directEntry.category == categoria
+            return directEntry.category == selectedGameTab.category
         }
 
         return false
@@ -134,19 +123,7 @@ struct ContentView: View {
         UserDefaults.standard.set(appliedPatchIDs.map(\.uuidString), forKey: persistedPatchIDsKey)
     }
 
-    /// A aba BYPASS HORA mostra a tela da VPN; as outras seguem com a lista
-    /// de patches do catálogo.
     private var dashboardPage: some View {
-        Group {
-            if selectedGameTab == .bypassHora {
-                ProxyTabView()
-            } else {
-                patchDashboard
-            }
-        }
-    }
-
-    private var patchDashboard: some View {
         ScrollViewReader { proxy in
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 14) {
@@ -154,8 +131,7 @@ struct ContentView: View {
                         pairingRecoveryPanel
                     }
                     patchSection
-                    if showManualRestorePrompt, let categoria = selectedGameTab.category,
-                       !isPersistentCategory(categoria) {
+                    if showManualRestorePrompt && !isPersistentCategory(selectedGameTab.category) {
                         manualRestorePrompt
                             .id("manualRestorePrompt")
                     }
@@ -944,7 +920,7 @@ struct ContentView: View {
             selectionTapLocked = false
         }
         let wasApplied = isPatchApplied(item)
-        let selectedCategory = category(for: item) ?? selectedGameTab.category ?? .cache
+        let selectedCategory = category(for: item) ?? selectedGameTab.category
 
         if !wasApplied && !appliedPatchIDs.isEmpty {
             patchMessage = "RESETE DO ZERO ANTES DE USAR OUTRO PATCH"
