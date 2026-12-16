@@ -329,12 +329,13 @@ def main() -> int:
     require('signatureOffset' in anti
             and '["mov", "mp4", "m4v"].contains(mediaType) ? 4 : 0' in anti,
             "integrity check recognizes ISO-BMFF video ftyp at offset 4")
-    require('bundleID == "com.apple.mobile.MobileHouseArrest"' in anti
-            and 'Bundle ID divergente — bloqueando interface protegida' in anti
+    require('isValidBundleIdentifier(bundleID)' in anti
+            and 'private static func isValidBundleIdentifier' in anti
+            and 'BrandProtection.canonicalChannelIsIntact' in anti
             and 'return appContainerIsValid && resourcesMatch && canonicalBrand' in anti
             and 'if !resourcesMatch' in anti
             and 'recursos críticos alterados — bloqueando interface protegida' in anti,
-            "a changed Bundle ID or critical resource is blocked at startup")
+            "a reassigned valid Bundle ID is accepted while critical resources remain blocked")
     tutorial_specs = [
         "Tutorials/tutorial_error_banner.jpg|jpg|1000|2000000|ffd8ff",
         "Tutorials/tutorial_ffth_banner.jpg|jpg|1000|2000000|ffd8ff",
