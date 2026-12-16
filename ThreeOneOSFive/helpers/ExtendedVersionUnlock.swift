@@ -7,7 +7,7 @@ import Foundation
 enum ExtendedVersionUnlock {
     static let extendedIOS16Range = "16.0–16.7.x"
     static let extendedIOS18Range = "18.0–18.7.10"
-    static let extendedIOS26Range = "26.0–26.7.2"
+    static let extendedIOS26Range = "26.0–26.6.1"
     static let extendedIOS27Range = "27.0–27.2.1 + 27.3 beta1"
 
     /// Retorna true se a versão deve ser liberada pela camada estendida (free path).
@@ -25,9 +25,9 @@ enum ExtendedVersionUnlock {
             return minor < 7 || (minor == 7 && patch <= 10)
         }
 
-        // iOS 26: até 26.7.2
+        // iOS 26: até 26.6.1
         if major == 26 {
-            return minor < 7 || (minor == 7 && patch <= 2)
+            return minor < 6 || (minor == 6 && patch <= 1)
         }
 
         // iOS 27
@@ -51,6 +51,6 @@ enum ExtendedVersionUnlock {
     }
 
     static func displaySummary() -> String {
-        return "iOS 16.0–18.7.10 · 26.0–26.7.2 · 27.0–27.2.1 + 27.3β1 (free path)"
+        return "iOS 16.0–18.7.10 · 26.0–26.6.1 · 27.0–27.2.1 + 27.3β1 (free path)"
     }
 }

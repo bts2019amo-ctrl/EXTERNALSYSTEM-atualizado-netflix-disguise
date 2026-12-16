@@ -5,21 +5,17 @@ enum ExploitSupportPolicy {
     static let verifiedIOS16Range = "16.0–16.7.x"
     static let verifiedIOS17Range = "17.0–17.7.x"
     static let verifiedIOS18Range = "18.0–18.7.10"
-    static let verifiedIOS26Range = "26.0–26.7.2"
+    static let verifiedIOS26Range = "26.0–26.6.1"
     static let verifiedIOS27Range = "27.0–27.2.1; 27.3 beta 1 (24C5037i)"
 
     // Eligibility for the new backend is separate from permission to a game's
     // files. The selected game's temporary-file probe must still succeed.
     static func prefersWorseQuery(major: Int, minor: Int, patch: Int, build: String) -> Bool {
         guard minor >= 0, patch >= 0 else { return false }
-        // offsets_init only supports 17.0 .. <26.1 for kexploit_opa334.
-        // Everything from 26.1 up must use worse_query or it aborts at offsets_init.
+        // iOS 26.0–26.6.1 uses the verified kexploit/free path. The App Group
+        // backend is reserved for the iOS 27 family.
         if major == 26 {
-            // 26.0.x → kexploit (offsets OK, <26.1)
-            // 26.1 – 26.7.2 → worse_query
-            if minor >= 1 && (minor < 7 || (minor == 7 && patch <= 2)) {
-                return true
-            }
+            // 26.0–26.6.1 → kexploit; outside the verified range is rejected.
             return false
         }
         if major == 27 {
@@ -113,7 +109,7 @@ enum ExploitSupportPolicy {
         }
 
         if major == 26 {
-            return minor < 7 || (minor == 7 && patch <= 2)
+            return minor < 6 || (minor == 6 && patch <= 1)
         }
 
         // iOS 27: listed betas + 27.1/27.2 via ExtendedVersionUnlock above
