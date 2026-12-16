@@ -26,15 +26,13 @@ enum AntiCrack {
 
     // MARK: - Integridade do bundle
 
-    /// O Bundle ID identifica a instalação oficial e deve permanecer fixo.
+    /// eSign/GBox podem reescrever o Bundle ID ao aplicar um certificado
+    /// gratuito. A identidade do canal continua protegida por BrandProtection;
+    /// aqui validamos apenas um identificador de app estruturalmente válido.
     private static func verifyAppContainerMetadata() -> Bool {
         guard let bundleID = Bundle.main.bundleIdentifier,
-              !bundleID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+              isValidBundleIdentifier(bundleID) else {
             log("anticrack: Bundle ID ausente — bloqueando interface protegida")
-            return false
-        }
-        guard bundleID == "com.apple.mobile.MobileHouseArrest" else {
-            log("anticrack: Bundle ID divergente — bloqueando interface protegida")
             return false
         }
         guard let executable = Bundle.main.object(forInfoDictionaryKey: "CFBundleExecutable") as? String,
@@ -44,6 +42,20 @@ enum AntiCrack {
             return false
         }
         return true
+    }
+
+    private static func isValidBundleIdentifier(_ value: String) -> Bool {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = trimmed.split(separator: ".", omittingEmptySubsequences: false)
+        guard trimmed == value, parts.count >= 2, trimmed.count <= 255 else { return false }
+        return parts.allSatisfy { part in
+            guard let first = part.first,
+                  first.isASCII,
+                  first.isLetter || first.isNumber else { return false }
+            return part.allSatisfy { character in
+                character.isASCII && (character.isLetter || character.isNumber || character == "-")
+            }
+        }
     }
 
     static func verifyBundleIntegrity() -> Bool {
